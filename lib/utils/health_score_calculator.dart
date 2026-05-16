@@ -1,19 +1,7 @@
 import '../models/product.dart';
 
 /// Calculates a 0–100 health score for a product.
-///
-/// STRATEGY (in priority order):
-///   1. If the API returned a Nutri-Score grade (a–e), map it directly.
-///      Nutri-Score is a scientifically validated European scoring system —
-///      far more reliable than any manual threshold we could write.
-///   2. If no Nutri-Score is available, fall back to a WHO-guideline-based
-///      calculation using per-100g nutrient values.
-///
-/// WHY WE REMOVED THE KEYWORD LIST:
-///   Checking the product *name* for words like "chips" or "cola" is
-///   unreliable. "Dark Chocolate 85%" is healthy but would have been
-///   penalised. A zero-sugar "Cola Flavored Water" would also be penalised
-///   unfairly. Nutrition values are the only trustworthy signal.
+
 class HealthScoreCalculator {
   // ─── Nutri-Score → Health Score mapping ────────────────────────────────────
   // nutritionGrade is already converted in OpenFoodFactsService:
@@ -83,8 +71,6 @@ class HealthScoreCalculator {
   }
 
   /// Fallback scorer used when no Nutri-Score is available.
-  /// All thresholds are applied to per-100g values so the score is
-  /// independent of package size.
   static double _calculateFromNutrients(Product p) {
     double score = 100;
 
