@@ -1,19 +1,6 @@
 import 'package:flutter/material.dart';
 
 /// Traffic light indicator using UK FSA (Food Standards Agency) thresholds.
-///
-/// IMPORTANT: Thresholds are applied to PER-100G values, NOT per-package.
-/// The FSA standard is defined per 100g so the colour is consistent regardless
-/// of how big or small the package is.
-///
-/// Call this widget with product.sugar100g / product.fat100g / product.sodium100g
-/// — NOT sugarPerPackage / fatPerPackage / sodiumPerPackage.
-///
-/// Thresholds (UK FSA nutrient profiling):
-///   Sugar:         Low ≤5 g   | Medium ≤22.5 g | High >22.5 g
-///   Total Fat:     Low ≤3 g   | Medium ≤17.5 g | High >17.5 g
-///   Saturated Fat: Low ≤1.5 g | Medium ≤5 g    | High >5 g
-///   Sodium:        Low ≤0.1 g | Medium ≤0.6 g  | High >0.6 g  (≡ salt ≤1.5 g)
 class TrafficLightIndicator extends StatelessWidget {
   /// Nutrient label shown to the user (e.g. "Sugar", "Fat", "Sodium").
   final String title;
